@@ -1,0 +1,54 @@
+---
+name: campaign
+description: Plan a graph of GitHub stories through one human checkpoint, approve the exact scope once and let Bekk run it. Use for /campaign, including status and revocation.
+---
+
+# A native campaign through one checkpoint
+
+Run `bekk native status`. Stop if the native daemon is unavailable. Use
+the configured board and its private operator socket, not another queue.
+For existing work, read the scope, task state, notes and attempts first.
+Do not create replacements or take over a live or uncertain delivery.
+
+## Prepare without dispatch
+
+1. Agree on the goal, exclusions, one trusted repository and target base,
+   and what the user will verify at the next checkpoint. Inspect the repo's
+   instructions, open PRs and overlapping files. Show the dependency graph
+   and get agreement before creating stories. This does not approve writes.
+2. Use `bekk native task add human TITLE` and `bekk native task start ROOT`.
+   For every story through the stop, use the brief format in
+   [sidequest](../sidequest/SKILL.md) but **never queue individually**.
+   Create each with `bekk native task add general TITLE ROOT PROFILE_JSON`.
+   Set `MergeBase` and an `Execution` object with `Repository`, `Branch`
+   and complete `Instructions`. Give each a fresh, unique flat branch under
+   the configured prefix, reviewable scope, validation and an explicit
+   local-commit-only mandate. Workers return `DONE summary` or `BLOCKED reason`.
+   All PRs target the configured base; don't stack dependent changes.
+3. Create a human child with `{"Type":"Checkpoint","Description":"..."}`.
+   Include a concrete test sheet and acceptance criteria. Use
+   `bekk native task needs LATER EARLIER` for each real dependency and
+   connect the checkpoint to every terminal story. Parentage doesn't
+   constrain dispatch. Leave work after the checkpoint outside the scope.
+
+## One approval, then disconnect
+
+Run `bekk native preview ROOT STOP`. Show the returned goal, every brief,
+edge, branch, test sheet, destination, profile, publisher, actions and
+digest. Ask for explicit approval of that exact exclusive scope, including
+publishing, review automation and squash merges. Never infer it from a
+planning decision. A refusal means no approval command.
+
+After approval run `bekk native approve DIGEST` with the returned digest,
+then `bekk native status`. Verify `Mode` is `authorized` and `Scope.Digest`,
+root and stop match. If the response is lost, inspect status instead of
+retrying. If scope changed, start with a new preview. Record the owner and
+receipt with `bekk native task note ROOT TEXT`. Link the graph and stop on
+the configured board, then leave the daemon in charge. No polling chat,
+additional fixer, manual closeout or competing merge owner.
+
+On resume, inspect `bekk native status` and `bekk native task show ID`.
+Report exact blockers, PR links and the verified integrated revisions.
+At `checkpoint`, present the test sheet; never accept it. With explicit
+operator direction use `bekk native revoke`, then reconcile outstanding
+attempts before any takeover. Revocation cannot recall in-flight writes.
