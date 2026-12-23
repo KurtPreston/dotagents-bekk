@@ -33,7 +33,13 @@ Do not create replacements or take over a live or uncertain delivery.
 
 ## One approval, then disconnect
 
-Run `bekk native preview ROOT STOP`. Show the returned goal, every brief,
+Run `bekk native preview ROOT STOP`. Only when contextual repair is
+requested, use `bekk native preview-repair OWNER ROOT STOP` instead.
+Confirm the GitHub login and get explicit approval for up to two rounds
+per PR, including pushes, replies, review coordination and escalation
+by label, draft and owner mention. Never infer those rights from a label.
+
+Show the returned goal, every brief,
 edge, branch, test sheet, destination, profile, publisher, actions and
 digest. Ask for explicit approval of that exact exclusive scope, including
 publishing, review automation and squash merges. Never infer it from a
