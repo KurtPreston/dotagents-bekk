@@ -13,19 +13,20 @@ agent directly or fall back to another dispatcher.
    matching work; surface ambiguity, prior attempts or open questions.
    Confirm the repository, fresh flat branch, instructions, limits and
    dependencies. The operator selects the trusted runner profile.
-2. For new work, use the following form with a safely JSON-encoded profile.
+2. For new standalone work, replace `42` with the existing project label
+   ID from the board. Use a safely JSON-encoded profile.
    Write the complete brief in `Execution.Instructions`. The worker must
    only commit locally, never publish. Require `DONE summary` or `BLOCKED reason`.
 
    ```sh
-   bekk native task add general 'Check the build' '{"Execution":{"Repository":"example/app","Branch":"check-build","Instructions":"Run the build. Return DONE with the result or BLOCKED and the reason. Do not edit or publish."}}'
-   bekk native task needs ID PREREQUISITE
+   bekk native task add general 'Check the build' '{"Labels":[42],"Execution":{"Repository":"example/app","Branch":"check-build","Instructions":"Run the build. Return DONE with the result or BLOCKED and the reason. Do not edit or publish."}}'
    ```
 
-   Add only real prerequisites. If preparing a campaign, set `MergeBase`
-   and the parent at creation and **stop before queueing**. The campaign
+   Add only real prerequisites with `bekk native task needs ID PREREQUISITE`.
+   For a campaign story, set `MergeBase` and the parent at creation instead
+   of repeating the parent's label. **Stop before queueing**: the campaign
    approval owns those jobs.
-3. Show the stored task and confirm it matches the request before running
+3. Show the stored task and confirm its placement and brief before running
    `bekk native queue ID`. Read back `bekk native status`. On a lost reply,
    inspect status and the task before doing anything else. No automatic retry.
 4. Report the task link on the configured board (`/tasks/ID`), its state

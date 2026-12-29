@@ -16,7 +16,11 @@ Do not create replacements or take over a live or uncertain delivery.
    and what the user will verify at the next checkpoint. Inspect the repo's
    instructions, open PRs and overlapping files. Show the dependency graph
    and get agreement before creating stories. This does not approve writes.
-2. Use `bekk native task add human TITLE` and `bekk native task start ROOT`.
+2. Choose the existing project label from the board. Create the goal with
+   `bekk native task add human TITLE '{"Labels":[42]}'` (replace `42` with
+   the project label ID), verify it with `bekk native task show ROOT`, then
+   run `bekk native task start ROOT`. Nest stories and checkpoints under
+   the goal, not under a new campaign label.
    For every story through the stop, use the brief format in
    [sidequest](../sidequest/SKILL.md) but **never queue individually**.
    Create each with `bekk native task add general TITLE ROOT PROFILE_JSON`.
