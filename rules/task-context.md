@@ -16,10 +16,13 @@ Add another label only when the work really belongs in another project:
 each extra placement repeats the whole subtree. Check the result before
 dispatch; labels never grant permission.
 
-Record decisions and their reasons on the task as they happen. At handoff,
-leave the outcome, validation, open questions, PR link and verified session
-references (provider, ID and originating host when known). A fresh session
-should be able to continue without the planning host.
+Record decisions and their reasons on the task as they happen; format
+multi-part notes as readable Markdown with paragraph breaks or lists
+rather than one dense paragraph. Attach verified planning or handoff
+conversations with `session task ID PROVIDER KEY [HOST]` (and worker or
+repair runs with `session attempt`), rather than pasting session IDs into
+note text. At handoff, leave the outcome, validation, open questions and
+PR link so a fresh session can continue without the planning host.
 
 Workers use the supplied context and return results to the publisher, who
 records them. Never give workers board credentials. Reviewers and fixers
