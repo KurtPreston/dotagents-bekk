@@ -5,7 +5,9 @@ description: Hand a bounded job to the local Bekk runner. Use for /sidequest or 
 
 # Queue one native job
 
-Run `bekk native status` first. Stop on failure or another active scope.
+Run `bekk native status` first. Stop if the daemon is unavailable or if an
+active entry in `Scopes` already owns the target task or repository/branch;
+unrelated active campaigns or sidequests do not block a new sidequest.
 Use the operator's `BEKK_CONFIG` if set. Never switch boards, launch an
 agent directly or fall back to another dispatcher.
 
@@ -15,7 +17,9 @@ agent directly or fall back to another dispatcher.
    dependencies. The operator selects the trusted runner profile.
 2. For new standalone work, replace `42` with the existing project label
    ID from the board. Use a safely JSON-encoded profile.
-   Write the complete brief in `Execution.Instructions`. The worker must
+   Write the complete brief in `Execution.Instructions` (and `Execution.Screenshots`
+   captions for UI changes, so the worker saves inspected PNGs to
+   `$HOME/screenshots/1.png`, `2.png`, etc. for the publisher to upload). The worker must
    only commit locally, never publish. Require `DONE summary` or `BLOCKED reason`.
 
    ```sh
