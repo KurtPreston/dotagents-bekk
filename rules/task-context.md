@@ -25,9 +25,17 @@ note text. At handoff, leave the outcome, validation, open questions and
 PR link so a fresh session can continue without the planning host.
 
 Workers use the supplied context and return results to the publisher, who
-records them. Never give workers board credentials. For campaign PRs,
-Bekk's publisher inserts the `## Campaign` section (goal and story
-dependency DAG) automatically, so workers omit it from their `DONE`
-summary. Reviewers and fixers use the shareable PR rationale, not private
-tasks or transcripts. If essential context is missing, report the gap
-instead of guessing.
+records them. Never give workers board credentials. When a worker's `DONE`
+reply publishes a PR, format the text after `DONE: ` as the PR description
+using the standing Pull Request Descriptions sections (`## tl;dr`,
+`## Open Questions` if any, `## Diagram` if any, `## Details`, and
+`## Testing`). For UI stories whose approved brief lists `Screenshots`
+captions, capture each view, inspect every PNG, and save them as
+`$HOME/screenshots/1.png`, `2.png`, and so on in caption order; omit
+`## Screenshots`, image tags, and attachment links from the `DONE` reply
+because Bekk's publisher uploads those files and inserts `## Screenshots`
+automatically. For campaign PRs, Bekk's publisher also inserts
+`## Campaign` (goal and story dependency DAG) automatically, so omit it
+from the `DONE` reply too. Reviewers and fixers use the shareable PR
+rationale, not private tasks or transcripts. If essential context is
+missing, report the gap instead of guessing.

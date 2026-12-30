@@ -25,7 +25,10 @@ Do not create replacements or take over a live or uncertain delivery.
    [sidequest](../sidequest/SKILL.md) but **never queue individually**.
    Create each with `bekk native task add general TITLE ROOT PROFILE_JSON`.
    Set `MergeBase` and an `Execution` object with `Repository`, `Branch`
-   and complete `Instructions`. Give each a fresh, unique flat branch under
+   and complete `Instructions`. For UI stories, also include `Screenshots`
+   captions inside `Execution` (before and after for visual fixes) so
+   workers save inspected PNGs to `$HOME/screenshots/1.png`, `2.png`, etc.
+   for the publisher to upload. Give each a fresh, unique flat branch under
    the configured prefix, reviewable scope, validation and an explicit
    local-commit-only mandate. Workers return `DONE summary` or `BLOCKED reason`.
    All PRs target the configured base; don't stack dependent changes.
@@ -50,15 +53,17 @@ publishing, review automation and squash merges. Never infer it from a
 planning decision. A refusal means no approval command.
 
 After approval run `bekk native approve DIGEST` with the returned digest,
-then `bekk native status`. Verify `Mode` is `authorized` and `Scope.Digest`,
-root and stop match. If the response is lost, inspect status instead of
-retrying. If scope changed, start with a new preview. Record the owner and
-receipt with `bekk native task note ROOT TEXT`. Link the graph and stop on
-the configured board, then leave the daemon in charge. No polling chat,
-additional fixer, manual closeout or competing merge owner.
+then `bekk native status`. Verify the matching entry in `Scopes` has `Mode`
+`authorized` and `Scope.Digest`, root and stop match. If the response is
+lost, inspect status instead of retrying. If scope changed, start with a new
+preview. Record the owner and receipt with `bekk native task note ROOT TEXT`.
+Link the graph and stop on the configured board, then leave the daemon in
+charge. No polling chat, additional fixer, manual closeout or competing merge
+owner.
 
 On resume, inspect `bekk native status` and `bekk native task show ID`.
 Report exact blockers, PR links and the verified integrated revisions.
 At `checkpoint`, present the test sheet; never accept it. With explicit
-operator direction use `bekk native revoke`, then reconcile outstanding
-attempts before any takeover. Revocation cannot recall in-flight writes.
+operator direction use `bekk native revoke STOP` (or `bekk native revoke --all`),
+then reconcile outstanding attempts before any takeover. Revocation cannot
+recall in-flight writes.
