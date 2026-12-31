@@ -16,6 +16,12 @@ Add another label only when the work really belongs in another project:
 each extra placement repeats the whole subtree. Check the result before
 dispatch; labels never grant permission.
 
+Keep each story small enough for one focused, reviewable pull request, since
+oversized stories stall automated review and accumulate base-branch conflicts.
+Before implementing or queueing a task that spans multiple subsystems,
+independent changes, or several design decisions, suggest splitting it into
+subtasks or a `/campaign` rather than pushing ahead with one large PR.
+
 Record decisions and their reasons on the task as they happen; format
 multi-part notes as readable Markdown with paragraph breaks or lists
 rather than one dense paragraph. Attach verified planning or handoff
